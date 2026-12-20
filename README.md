@@ -1,10 +1,15 @@
-# proprietary_vendor_coolpad_cpday11
+# proprietary_vendor_coolpad_cpday11 (`android-17`)
 
-ROM-agnostic proprietary MTK IMS package for **Coolpad CPDAY11** (`MT6789`, Android 16/17).
+ROM-agnostic proprietary vendor repository for **Coolpad CPDAY11 (`MT6789`)**, shared across PixelOS, LineageOS, and AOSP builds.
 
 ## Contents
-- `proprietary/system_ext/priv-app/MtkImsService/ImsService.apk` — Self-contained repack of Coolpad stock `BP2A.250605.031.A3` `ImsService.apk` (`classes.dex`) plus its only two JAR dependencies: `mediatek-ims-base.jar` (`classes2.dex`) and `mediatek-common.jar` (`classes3.dex`). Zero `BOOTCLASSPATH` pollution.
-- `certificate: "platform"` is required because `com.mediatek.ims` declares `android:sharedUserId="android.uid.phone"`.
-- Re-extract cleanly from stock `super.img` using `./extract-ims.sh /path/to/stock/super.img`.
+- `proprietary/system_ext/priv-app/MtkImsService/ImsService.apk`: Self-contained stock MTK `ImsService` (`VoLTE` / `VoWiFi`, signed with platform certificate).
+- `proprietary/vendor_ramdisk/`: Stock MTK Recovery/fastbootd HAL binaries (`android.hardware.boot-service.mtk_recovery`, `mtk_plpath_utils`, `android.hardware.fastboot@1.0-impl-mtk.so`, `libmtk_bsg.so`), init/vintf manifests, and `vendor`/`odm` SELinux contexts.
+- `prebuilt/selinux/`: Stock Android 16 (`202504`) `vendor_sepolicy.cil`, `plat_pub_versioned.cil`, and contexts exported as Soong `filegroup` modules for build-time Recovery SELinux merging.
+- `prebuilt/vendor_dlkm.img` (`14 MiB`) & `prebuilt/odm_dlkm.img` (`340 KiB`): Frozen stock Treble kernel module partitions (`KMI_GENERATION=6`).
+- `prebuilt/vendor.img.part_aa`..`af` + `vendor.img.sha256`: Frozen stock Android 16 (`BP2A.250605.031.A3`) `vendor.img` split into ≤75 MiB chunks (zero Git LFS). Reassembled and SHA-256 verified automatically by `Android.mk` during build.
 
-> Note: `vendor`, `vendor_dlkm`, and `odm_dlkm` partitions are flashed directly from stock firmware (see `android_device_coolpad_cpday11/scripts/pack_images.sh`).
+## Re-extracting MTK IMS Service
+```bash
+./extract-ims.sh /path/to/stock/system_ext.img
+```

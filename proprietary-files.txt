@@ -1,3 +1,38 @@
-# Extracted from Coolpad CPDAY11 Android 16 stock firmware (BP2A.250605.031.A3)
-# Self-contained repack combining ImsService.apk + mediatek-ims-base.jar + mediatek-common.jar
+# Coolpad CPDAY11 (MT6789) ROM-agnostic proprietary files (stock Android 16 BP2A.250605.031.A3)
+
+# Self-contained MTK IMS Service (VoLTE / VoWiFi, signed with platform key)
 system_ext/priv-app/MtkImsService/ImsService.apk
+
+# MTK Recovery / fastbootd HALs & contexts (vendor_boot ramdisk)
+vendor_ramdisk/odm_file_contexts
+vendor_ramdisk/odm_property_contexts
+vendor_ramdisk/vendor_file_contexts
+vendor_ramdisk/vendor_property_contexts
+vendor_ramdisk/vendor_service_contexts
+vendor_ramdisk/system/bin/hw/android.hardware.boot-service.mtk_recovery
+vendor_ramdisk/system/bin/mtk_plpath_utils
+vendor_ramdisk/system/etc/init/android.hardware.boot-service.mtk_recovery.rc
+vendor_ramdisk/system/etc/init/mtk-plpath-utils.rc
+vendor_ramdisk/system/etc/vintf/manifest/android.hardware.boot-service.mtk.xml
+vendor_ramdisk/system/lib64/hw/android.hardware.fastboot@1.0-impl-mtk.so
+vendor_ramdisk/system/lib64/libmtk_bsg.so
+
+# Frozen stock Android 16 (202504) SELinux CIL & contexts (for build-time recovery policy merge)
+prebuilt/selinux/genfs_labels_version.txt
+prebuilt/selinux/plat_pub_versioned.cil
+prebuilt/selinux/plat_sepolicy_vers.txt
+prebuilt/selinux/vendor_file_contexts
+prebuilt/selinux/vendor_property_contexts
+prebuilt/selinux/vendor_sepolicy.cil
+prebuilt/selinux/vendor_service_contexts
+
+# Frozen stock Treble vendor partition images (KMI_GENERATION=6)
+prebuilt/odm_dlkm.img
+prebuilt/vendor_dlkm.img
+prebuilt/vendor.img.part_aa
+prebuilt/vendor.img.part_ab
+prebuilt/vendor.img.part_ac
+prebuilt/vendor.img.part_ad
+prebuilt/vendor.img.part_ae
+prebuilt/vendor.img.part_af
+prebuilt/vendor.img.sha256

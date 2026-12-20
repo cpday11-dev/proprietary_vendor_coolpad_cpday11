@@ -12,3 +12,15 @@ android_app_import {
         enabled: false,
     },
 }
+
+filegroup {
+    name: "cpday11_vendor_sepolicy_cil",
+    srcs: ["prebuilt/selinux/vendor_sepolicy.cil"],
+    visibility: ["//visibility:public"],
+}
+
+filegroup {
+    name: "cpday11_plat_pub_versioned_cil",
+    srcs: ["prebuilt/selinux/plat_pub_versioned.cil"],
+    visibility: ["//visibility:public"],
+}
